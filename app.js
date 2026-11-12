@@ -483,14 +483,10 @@ function renderTours() {
 
     <div class="notice"><strong>Впервые на острове и не знаете, что выбрать?</strong>
       <p>Расскажите, где отдыхаете и что любите. Поможем сравнить маршруты.</p>
-      <a class="btn btn-secondary" href="${managerLink()}" target="_blank" rel="noopener noreferrer">Помогите подобрать экскурсию</a>
+      <button class="btn btn-secondary" type="button" data-book="ella">Помогите подобрать экскурсию</button>
     </div>
     ${cards}
 
-    <div class="upsell-note">
-      <p>Не нашли подходящий вариант? Соберём индивидуальный маршрут под ваши даты.</p>
-      <a href="https://t.me/${MANAGER_USERNAME}" target="_blank" class="upsell-link">Написать менеджеру → @${MANAGER_USERNAME}</a>
-    </div>
   `;
 
   content.querySelectorAll('[data-detail]').forEach(btn => {
@@ -600,16 +596,8 @@ function renderFaq() {
       💰 <b>Оплата</b> — наличными, в рупиях или долларах.
     </div>
 
-    <details class="photo-sources">
-      <summary>Источники фотографий</summary>
-      <p>Иллюстрация к экскурсии «Рафтинг по горной реке»:</p>
-      ${photoCredit(findTour('rafting'))}
-    </details>
 
-    <div class="upsell-note">
-      <p>Не нашли ответ на свой вопрос?</p>
-      <a href="https://t.me/${MANAGER_USERNAME}" target="_blank" class="upsell-link">Написать менеджеру → @${MANAGER_USERNAME}</a>
-    </div>
+
   `;
 }
 
@@ -656,7 +644,14 @@ function sriLankaToday() {
   return `${part('year')}-${part('month')}-${part('day')}`;
 }
 
-const TOUR_SCHEDULE = {"weekly": {"rafting": 5, "golden_ring": 1}, "dates": {"treasure": ["2026-11-01", "2026-11-03", "2026-11-06", "2026-11-09", "2026-11-12", "2026-11-16", "2026-11-19", "2026-11-24", "2026-11-27", "2026-11-30"], "ella": ["2026-11-01", "2026-11-04", "2026-11-06", "2026-11-09", "2026-11-13", "2026-11-16", "2026-11-20", "2026-11-23", "2026-11-27", "2026-11-30"], "safari": ["2026-11-02", "2026-11-05", "2026-11-08", "2026-11-11", "2026-11-14", "2026-11-17", "2026-11-23", "2026-11-26", "2026-11-29"], "ella_safari": ["2026-11-04", "2026-11-07", "2026-11-10", "2026-11-14", "2026-11-17", "2026-11-21", "2026-11-24", "2026-11-28"]}};
+const TOUR_SCHEDULE = {"weekly": {"rafting": 5, "golden_ring": 1}, "dates": {"treasure": ["2026-10-31", "2026-11-03", "2026-11-06", "2026-11-09", "2026-11-12", "2026-11-16", "2026-11-19", "2026-11-24", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-06", "2026-12-09", "2026-12-11", "2026-12-13", "2026-12-16", "2026-12-18", "2026-12-20", "2026-12-23", "2026-12-25", "2026-12-27", "2026-12-30", "2027-01-02", "2027-01-04", "2027-01-06", "2027-01-09", "2027-01-11", "2027-01-13", "2027-01-16", "2027-01-18", "2027-01-20", "2027-01-23", "2027-01-25", "2027-01-27", "2027-01-30", "2027-02-01", "2027-02-03", "2027-02-05", "2027-02-08", "2027-02-10", "2027-02-12", "2027-02-15", "2027-02-17", "2027-02-19", "2027-02-22", "2027-02-24", "2027-02-26", "2027-03-01", "2027-03-04", "2027-03-07", "2027-03-10", "2027-03-13", "2027-03-16", "2027-03-19", "2027-03-22", "2027-03-25", "2027-03-28", "2027-03-31", "2027-04-03", "2027-04-06", "2027-04-09", "2027-04-12", "2027-04-15", "2027-04-18", "2027-04-21", "2027-04-24", "2027-04-27", "2027-04-30"], "ella": ["2026-11-01", "2026-11-04", "2026-11-06", "2026-11-09", "2026-11-13", "2026-11-16", "2026-11-20", "2026-11-23", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04", "2026-12-06", "2026-12-09", "2026-12-13", "2026-12-16", "2026-12-18", "2026-12-20", "2026-12-23", "2026-12-27", "2026-12-30", "2027-01-03", "2027-01-07", "2027-01-10", "2027-01-14", "2027-01-17", "2027-01-21", "2027-01-24", "2027-01-28", "2027-01-31", "2027-02-03", "2027-02-07", "2027-02-10", "2027-02-14", "2027-02-17", "2027-02-21", "2027-02-24", "2027-02-28", "2027-03-02", "2027-03-05", "2027-03-08", "2027-03-11", "2027-03-14", "2027-03-17", "2027-03-20", "2027-03-23", "2027-03-26", "2027-03-29", "2027-04-01", "2027-04-04", "2027-04-07", "2027-04-10", "2027-04-13", "2027-04-16", "2027-04-19", "2027-04-22", "2027-04-25", "2027-04-28"], "safari": ["2026-11-02", "2026-11-05", "2026-11-08", "2026-11-11", "2026-11-14", "2026-11-17", "2026-11-23", "2026-11-26", "2026-11-29", "2026-12-02", "2026-12-05", "2026-12-08", "2026-12-12", "2026-12-15", "2026-12-18", "2026-12-22", "2026-12-26", "2026-12-29", "2027-01-01", "2027-01-05", "2027-01-08", "2027-01-12", "2027-01-15", "2027-01-19", "2027-01-22", "2027-01-26", "2027-01-29", "2027-02-02", "2027-02-06", "2027-02-09", "2027-02-13", "2027-02-16", "2027-02-20", "2027-02-23", "2027-02-27", "2027-03-03", "2027-03-06", "2027-03-09", "2027-03-12", "2027-03-15", "2027-03-18", "2027-03-21", "2027-03-24", "2027-03-27", "2027-03-30", "2027-04-03", "2027-04-06", "2027-04-09", "2027-04-12", "2027-04-15", "2027-04-18", "2027-04-21", "2027-04-24", "2027-04-27", "2027-04-30"], "ella_safari": ["2026-11-04", "2026-11-07", "2026-11-10", "2026-11-14", "2026-11-17", "2026-11-21", "2026-11-24", "2026-11-28", "2026-12-04", "2026-12-07", "2026-12-10", "2026-12-14", "2026-12-17", "2026-12-21", "2026-12-24", "2026-12-28", "2026-12-31", "2027-01-04", "2027-01-08", "2027-01-11", "2027-01-15", "2027-01-18", "2027-01-22", "2027-01-25", "2027-01-29", "2027-02-01", "2027-02-05", "2027-02-08", "2027-02-12", "2027-02-15", "2027-02-19", "2027-02-22", "2027-02-26", "2027-03-02", "2027-03-07", "2027-03-10", "2027-03-13", "2027-03-16", "2027-03-19", "2027-03-22", "2027-03-25", "2027-03-28", "2027-04-01", "2027-04-05", "2027-04-08", "2027-04-12", "2027-04-15", "2027-04-19", "2027-04-22", "2027-04-26", "2027-04-29"]}, "published_months": ["2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04"]};
+function bookingHorizon() {
+  const [y,m,d] = sriLankaToday().split('-').map(Number);
+  return new Date(Date.UTC(y+1,m-1,Math.min(d,new Date(Date.UTC(y+1,m,0)).getUTCDate()))).toISOString().slice(0,10);
+}
+function schedulePublished(tourId, month) {
+  return Object.hasOwn(TOUR_SCHEDULE.weekly,tourId) || (!!TOUR_SCHEDULE.dates[tourId] && TOUR_SCHEDULE.published_months.includes(month));
+}
 let calendarMonth = "";
 function renderBooking() {
   const initialTourId = selectedTourId || TOURS[0].id;
@@ -695,11 +690,11 @@ function renderBooking() {
 }
 
 function isTourDateAllowed(tourId, iso) {
-  if (iso < sriLankaToday()) return false;
+  if (iso < sriLankaToday() || iso > bookingHorizon()) return false;
   const day = new Date(`${iso}T12:00:00Z`);
   if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0,10) !== iso) return false;
   if (Object.hasOwn(TOUR_SCHEDULE.weekly, tourId)) return day.getUTCDay() === TOUR_SCHEDULE.weekly[tourId];
-  if (TOUR_SCHEDULE.dates[tourId]) return TOUR_SCHEDULE.dates[tourId].includes(iso);
+  if (TOUR_SCHEDULE.dates[tourId] && TOUR_SCHEDULE.published_months.includes(iso.slice(0,7))) return TOUR_SCHEDULE.dates[tourId].includes(iso);
   return true;
 }
 
@@ -707,15 +702,10 @@ function populateDateOptions(tourId) {
   selectedTourId = tourId;
   const input = document.getElementById('f-date');
   if (input.value && !isTourDateAllowed(tourId, input.value)) input.value = '';
-  calendarMonth = (input.value || sriLankaToday()).slice(0,7);
+  calendarMonth = (input.value || calendarMonth || sriLankaToday()).slice(0,7);
   const children = document.getElementById('f-children');
   children.disabled = tourId === 'rafting';
   if (children.disabled) children.value = '0';
-  const notes = {
-    rafting: 'Выезды каждую пятницу, участие с 18 лет.',
-    golden_ring: 'Выезды каждый понедельник. Продолжительность — 3 дня.',
-  };
-  document.getElementById('date-empty-note').textContent = (notes[tourId] || (TOUR_SCHEDULE.dates[tourId] ? 'Опубликовано расписание на ноябрь 2026. Другие даты пока недоступны.' : 'Расписание пока не опубликовано. Желаемую дату согласует менеджер.')) + ' Наличие мест подтвердит менеджер.';
   renderTourCalendar();
 }
 
@@ -728,6 +718,15 @@ function renderTourCalendar() {
   const count = new Date(Date.UTC(year,month,0)).getUTCDate();
   const offset = (first.getUTCDay()+6)%7;
   const title = new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).format(first);
+  const months = [];
+  const [startY,startM] = sriLankaToday().slice(0,7).split('-').map(Number);
+  for (let i=0;i<=12;i++) {
+    const date = new Date(Date.UTC(startY,startM-1+i,1));
+    const value = date.toISOString().slice(0,7);
+    months.push(`<option value="${value}" ${value===calendarMonth?'selected':''}>${new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).format(date)}</option>`);
+  }
+  const published = schedulePublished(tourId,calendarMonth);
+  document.getElementById('date-empty-note').textContent = (published ? 'Доступны даты по расписанию. Наличие мест подтвердим после заявки.' : 'Расписание ещё не опубликовано. Выберите желаемую дату — возможность поездки подтвердим отдельно.') + (tourId==='rafting'?' Рафтинг — только с 18 лет.':'');
   let available = 0;
   const cells = Array.from({length:count},(_,i)=>{
     const iso = `${calendarMonth}-${String(i+1).padStart(2,'0')}`;
@@ -736,14 +735,15 @@ function renderTourCalendar() {
     return `<button type="button" class="calendar-day" data-date="${iso}" aria-label="${formatDateLabelForTour(iso,findTour(tourId))}" aria-pressed="${input.value===iso}" ${!allowed||flexible?'disabled':''}>${i+1}</button>`;
   }).join('');
   document.getElementById('tour-calendar').innerHTML = `
-    <div class="calendar-header"><button type="button" id="calendar-prev" aria-label="Предыдущий месяц" ${calendarMonth<=sriLankaToday().slice(0,7)||flexible?'disabled':''}>‹</button><strong aria-live="polite">${title}</strong><button type="button" id="calendar-next" aria-label="Следующий месяц" ${flexible?'disabled':''}>›</button></div>
+    <div class="calendar-header"><button type="button" id="calendar-prev" aria-label="Предыдущий месяц" ${calendarMonth<=sriLankaToday().slice(0,7)||flexible?'disabled':''}>‹</button><select id="calendar-month" class="calendar-month" aria-label="Месяц и год" ${flexible?'disabled':''}>${months.join('')}</select><button type="button" id="calendar-next" aria-label="Следующий месяц" ${calendarMonth>=bookingHorizon().slice(0,7)||flexible?'disabled':''}>›</button></div>
     <div class="calendar-grid">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span class="calendar-weekday">${d}</span>`).join('')}${'<span></span>'.repeat(offset)}${cells}</div>
     ${!available?'<p class="booking-caption">В этом месяце доступных дат нет.</p>':''}`;
   const navigate = delta => {calendarMonth = new Date(Date.UTC(year,month-1+delta,1)).toISOString().slice(0,7);renderTourCalendar();};
+  document.getElementById('calendar-month').onchange=e=>{calendarMonth=e.target.value;renderTourCalendar();};
   document.getElementById('calendar-prev').onclick=()=>navigate(-1);
   document.getElementById('calendar-next').onclick=()=>navigate(1);
   document.querySelectorAll('[data-date]').forEach(button=>button.onclick=()=>{input.value=button.dataset.date;renderTourCalendar();document.getElementById('booking-status').textContent='';});
-  document.getElementById('selected-date-label').textContent = flexible ? 'Дату обсудим с менеджером' : input.value ? `Выезд: ${formatDateLabelForTour(input.value,findTour(tourId))}` : 'Выберите доступную дату выезда';
+  document.getElementById('selected-date-label').textContent = flexible ? 'Дату обсудим с менеджером' : input.value ? `${schedulePublished(tourId,input.value.slice(0,7))?'Выезд':'Желаемая дата (по согласованию)'}: ${formatDateLabelForTour(input.value,findTour(tourId))}` : 'Выберите доступную дату выезда';
 }
 
 function validateBookingDate() {
@@ -763,16 +763,12 @@ async function handleBookingSubmit(e) {
   const statusEl = document.getElementById('booking-status');
   const submitBtn = e.target.querySelector('button[type="submit"]');
 
-  if (!tg?.initData) {
-    statusEl.innerHTML = '<p class="status-msg error">Не удалось подтвердить пользователя Telegram. Можно написать менеджеру по ссылке под формой.</p>';
-    return;
-  }
 
   const tourId = document.getElementById('f-tour').value;
   const tour = findTour(tourId);
 
   const payload = {
-    init_data: tg.initData,
+    init_data: tg?.initData || '',
     tour_id: tourId,
     tour_title: tour ? tour.title : tourId,
     tour_date: document.getElementById('f-flexible').checked ? '' : document.getElementById('f-date').value,
@@ -780,7 +776,7 @@ async function handleBookingSubmit(e) {
     children: Number(document.getElementById('f-children').value),
     resort: document.getElementById('f-resort').value.trim(),
     contact: document.getElementById('f-phone').value.trim(),
-    source: tg.initDataUnsafe?.start_param || 'direct',
+    source: tg?.initDataUnsafe?.start_param || (tg?.initData ? 'direct' : 'website'),
   };
 
   submitBtn.disabled = true;
@@ -801,7 +797,7 @@ async function handleBookingSubmit(e) {
       return;
     }
     if (data.notification_sent === false) {
-      statusEl.textContent = 'Запрос сохранён, но уведомление менеджеру не доставлено. Напишите ему по ссылке под формой; повторно отправлять запрос не нужно.';
+      statusEl.textContent = 'Запрос сохранён, но уведомление менеджеру не доставлено. Повторно отправлять запрос не нужно: заявка сохранена для обработки.';
       statusEl.className = 'status-msg error';
       return;
     }

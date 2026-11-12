@@ -649,3 +649,6 @@ html, body {
 .calendar-day:disabled { color:#999; background:#f3f3ef; cursor:default; }
 .calendar-day[aria-pressed="true"] { background:#1f3524; color:white; }
 .calendar-day:focus-visible { outline:2px solid #b8923f; outline-offset:1px; }
+
+/* Month selector: existing calm palette */
+.calendar-month{font:inherit;color:inherit;background:transparent;border:1px solid #b8b7a5;border-radius:8px;padding:8px 4px;max-width:70%;min-width:0;text-transform:capitalize}.calendar-header{gap:8px}.calendar-day:focus-visible,.calendar-month:focus-visible{outline:2px solid #b4954b;outline-offset:2px}
