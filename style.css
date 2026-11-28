@@ -660,3 +660,19 @@ html{color-scheme:dark}body{background:radial-gradient(ellipse at 85% 0,#284a35 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .child-age-row{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px;margin:12px 0}.family-savings{margin:22px 0;padding:23px;border-radius:24px;background:linear-gradient(135deg,#304d2c,#1b3526);border:1px solid #7eaa5066;box-shadow:inset 0 1px #ffffff15,0 12px 25px #0003}.family-savings h3{font-size:21px;line-height:1.25;margin:8px 0 20px;color:#edf6d9}.family-line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff15;font-size:14px}.family-line del{color:#a5b3a0;margin-right:6px}.family-line strong{color:#d3f58d}.discount-tag{font-size:10px;background:#d2ef91;color:#23381d;padding:4px 6px;border-radius:7px;white-space:nowrap}.family-saving{display:flex;justify-content:space-between;background:#c5e67f;color:#24381b;padding:14px;border-radius:12px;margin-top:18px}.family-total{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font-weight:700}.family-total strong{font-size:26px;color:#e0f4b6}#family-tariff:empty{display:none}#family-tariff .form-select{margin:10px 0}@media(max-width:380px){.family-line{flex-direction:column;gap:7px}.child-age-row{grid-template-columns:1fr;gap:6px}}
+
+/* Comfortable reading for a 40+ audience */
+body{font-size:18px;line-height:1.6}
+.topbar-sub{font-size:16px;line-height:1.45}.topbar-title{font-size:19px}
+.hero p,.hero-bullet,.tour-card-sub,.lede,.notice,.notice p,.route-stops li,.included-panel li,.extras-panel p,.faq-block p,.faq-block li,.upsell-note p{font-size:18px;line-height:1.7}
+.hero-bullet{align-items:flex-start;gap:10px}.hero-bullet svg{flex-shrink:0;margin-top:6px}
+.booking-caption,#date-empty-note,#contact-note,#selected-date-label,.tour-price-note,.detail-contact,.upsell-link,.back-link{font-size:16px;line-height:1.6}
+.eyebrow,.bonus-eyebrow,.tour-category,.day-label{font-size:13px;line-height:1.5;letter-spacing:.08em}
+.reels-bonus p{font-size:17px;line-height:1.55}.reels-bonus h3{font-size:24px;line-height:1.25}.catalog-heading span{font-size:15px}.catalog-heading h2{font-size:25px}
+.tour-card-badge,.tour-new-badge,.detail-facts span,.detail-price span{font-size:16px;line-height:1.5}
+.btn,.tour-card-actions .btn{font-size:17px;line-height:1.35;min-height:50px;padding:13px 16px}.tour-card-footer{flex-wrap:wrap}.tour-card-actions{width:100%;display:flex;flex-wrap:wrap}.tour-card-actions .btn{flex:1 1 130px}
+.form-label,.child-age-row label,.flex-date{font-size:18px;line-height:1.5}.form-input,.form-select,.calendar-month{font-size:18px;line-height:1.5;padding:13px 14px;min-height:54px}
+.calendar-day{font-size:18px;min-height:46px}.calendar-weekday{font-size:15px}.calendar-month{max-width:74%;padding:8px 5px}.calendar-header button{min-width:40px;min-height:46px}
+.family-line{font-size:17px;line-height:1.6;flex-wrap:wrap}.family-line>span:last-child{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.discount-tag{font-size:14px;padding:4px 8px}.family-saving,.family-total{font-size:18px;line-height:1.5}.family-savings h3{font-size:24px;line-height:1.3}.family-savings .booking-caption{font-size:16px;line-height:1.65}
+.tab-btn span{font-size:15px;line-height:1.3}.tab-btn{gap:6px;min-height:58px}.tabbar{padding:9px 5px}.content{padding-bottom:155px}.detail-book{bottom:115px}.status-msg{font-size:17px;line-height:1.6}
+@media(max-width:380px){.hero h2{font-size:30px}.hero p,.tour-card-sub,.lede{font-size:18px}.reels-bonus{gap:14px;align-items:flex-start}.reels-bonus h3{font-size:22px}.reels-bonus p{font-size:17px}.bonus-art{width:50px;height:48px}.catalog-heading{flex-wrap:wrap}.child-age-row{grid-template-columns:1fr}.family-savings{padding:18px}.tab-btn span{font-size:14px}.form-row{gap:12px}.calendar-grid{gap:3px}.calendar-day{min-height:43px}}
