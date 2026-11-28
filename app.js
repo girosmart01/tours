@@ -286,7 +286,7 @@ const TOURS = [
         "label": "За человека, независимо от размера группы"
       }
     ],
-    "note": "Дети младше 5 лет — бесплатно, 6–11 лет — скидка 50%. Время трансфера зависит от расположения отеля. Дата выезда подтверждается менеджером.",
+    "note": "Дети до 5 лет включительно — бесплатно, с 6 до 11 лет включительно — скидка 50%. Время трансфера зависит от расположения отеля. Дата выезда подтверждается менеджером.",
     "dates": [],
     "category": "Однодневные",
     "featured": true
@@ -406,7 +406,7 @@ const TOURS = [
         "value": "280$"
       }
     ],
-    "note": "Цена рассчитана на двухместное размещение. Дети младше 5 лет — бесплатно, 6–11 лет — скидка 50%. Оплата: наличными в рупиях или долларах либо переводом на карту. Дата выезда подтверждается менеджером.",
+    "note": "Цена рассчитана на двухместное размещение. Дети до 5 лет включительно — бесплатно, с 6 до 11 лет включительно — скидка 50%. Оплата: наличными в рупиях или долларах либо переводом на карту. Дата выезда подтверждается менеджером.",
     "dates": [],
     "category": "Многодневные",
     "featured": true,
@@ -463,7 +463,7 @@ function renderTours() {
 
   content.innerHTML = `
     <div class="hero"><span class="eyebrow">SRI LANKA · LOCAL GUIDES</span>
-      <h2>Ваше маленькое<br>большое путешествие</h2>
+      <h2>Откройте главные чудеса<br>Шри-Ланки за 1–3 дня</h2>
       <p>Авторские маршруты с русскоговорящим сопровождением — горы, поезда, сафари, океан и древние крепости. Трансфер и входные билеты уже включены в цену.</p>
       <div class="hero-bullets">
         <div class="hero-bullet">
@@ -590,8 +590,8 @@ function renderFaq() {
     <div class="day-block" style="margin-top:18px;">
       <p class="day-region">👨‍👩‍👧 Скидки для детей</p>
       <ul class="day-items">
-        <li>Младше 5 лет — бесплатно на экскурсиях с детским тарифом</li>
-        <li>От 6 до 11 лет — скидка 50% на экскурсиях с детским тарифом</li>
+        <li>До 5 лет включительно — бесплатно</li>
+        <li>От 6 до 11 лет включительно — скидка 50%</li>
         <li>Рафтинг доступен только участникам от 18 лет</li>
       </ul>
     </div>
@@ -657,10 +657,10 @@ function schedulePublished(tourId, month) {
   return Object.hasOwn(TOUR_SCHEDULE.weekly,tourId) || (!!TOUR_SCHEDULE.dates[tourId] && TOUR_SCHEDULE.published_months.includes(month));
 }
 let calendarMonth = "";
-const CHILD_DISCOUNT_TOURS = new Set(['kandy','golden_ring']);
+const CHILD_DISCOUNT_TOURS = new Set(TOURS.filter(t=>t.id !== 'rafting').map(t=>t.id));
 function childRate(age, eligible) {
-  if (!eligible || age === 5) return null;
-  return age < 5 ? 0 : age <= 11 ? .5 : 1;
+  if (!eligible) return null;
+  return age <= 5 ? 0 : age <= 11 ? .5 : 1;
 }
 function renderFamilyPricing(rebuild = false) {
   const tour = findTour(document.getElementById('f-tour').value);
@@ -682,7 +682,7 @@ function renderFamilyPricing(rebuild = false) {
     return `<div class="family-line"><span>Ребёнок ${i+1}, ${age} лет</span><span>${rate<1?`<del>${base} $</del> <b class="discount-tag">${rate===0?'−100%':'−50%'}</b>`:''} <strong>${rate===0?'Бесплатно':base*rate+' $'}</strong></span></div>`;
   }).join('');
   const adults=Number(document.getElementById('f-adults').value)||0;
-  document.getElementById('family-summary').innerHTML=count?`<section class="family-savings"><span class="bonus-eyebrow">СЕМЕЙНОЕ ПУТЕШЕСТВИЕ</span><h3>${eligible?'Маленьким путешественникам — большой бонус':'Путешествие всей семьёй'}</h3>${rows}${savings?`<div class="family-saving">Ваша экономия <strong>${savings} $</strong></div>`:''}<div class="family-total"><span>${pending?'Известная часть стоимости':'Итого за семью'}</span><strong>${adults*base+childTotal} $</strong></div><p class="booking-caption">${pending?'Детские тарифы, отмеченные «уточняется», в сумму не включены. ':''}Предварительный расчёт за основной маршрут. Доплаты и наличие мест подтвердим при согласовании.${eligible?' Младше 5 лет — бесплатно; 6–11 лет включительно — скидка 50%. В 5 лет тариф уточняется.':' Детский тариф для этого тура уточняется.'}</p></section>`:'';
+  document.getElementById('family-summary').innerHTML=count?`<section class="family-savings"><span class="bonus-eyebrow">СЕМЕЙНОЕ ПУТЕШЕСТВИЕ</span><h3>${eligible?'Маленьким путешественникам — большой бонус':'Путешествие всей семьёй'}</h3>${rows}${savings?`<div class="family-saving">Ваша экономия <strong>${savings} $</strong></div>`:''}<div class="family-total"><span>${pending?'Известная часть стоимости':'Итого за семью'}</span><strong>${adults*base+childTotal} $</strong></div><p class="booking-caption">${pending?'Детские тарифы, отмеченные «уточняется», в сумму не включены. ':''}Предварительный расчёт за основной маршрут. Доплаты и наличие мест подтвердим при согласовании.${eligible?' До 5 лет включительно — бесплатно; 6–11 лет включительно — скидка 50%.':' Детский тариф для этого тура уточняется.'}</p></section>`:'';
 }
 function renderBooking() {
   const initialTourId = selectedTourId || TOURS[0].id;
