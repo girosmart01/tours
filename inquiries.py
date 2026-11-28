@@ -37,6 +37,8 @@ class InquiryRequest(BaseModel):
     tour_date: str = ''
     adults: int = Field(ge=1, le=50)
     children: int = Field(default=0, ge=0, le=50)
+    children_ages: list[int] = Field(default_factory=list, max_length=50)
+    price_option: int = Field(default=0, ge=0, le=10)
     resort: str = Field(max_length=200)
     contact: str = Field(default='', max_length=100)
     source: str = Field(default='direct', max_length=200)
@@ -49,6 +51,12 @@ def register_inquiries(app, cfg, authenticate):
             adults INTEGER, children INTEGER, resort TEXT, contact TEXT,
             tg_id INTEGER, username TEXT, source TEXT, created_at TEXT,
             notification_sent INTEGER DEFAULT 0)''')
+
+        columns = {row[1] for row in conn.execute('PRAGMA table_info(inquiries)')}
+        if 'children_ages' not in columns:
+            conn.execute("ALTER TABLE inquiries ADD COLUMN children_ages TEXT DEFAULT '[]'")
+        if 'price_option' not in columns:
+            conn.execute('ALTER TABLE inquiries ADD COLUMN price_option INTEGER DEFAULT 0')
 
     public_attempts = defaultdict(deque)
 
@@ -83,6 +91,8 @@ def register_inquiries(app, cfg, authenticate):
                 raise HTTPException(400, 'Дата уже прошла')
             if not scheduled_date_allowed(payload.tour_id, day):
                 raise HTTPException(400, 'Эта дата недоступна для выбранной экскурсии')
+        if len(payload.children_ages) != payload.children or any(age < 0 or age > 17 for age in payload.children_ages):
+            raise HTTPException(400, 'Укажите возраст каждого ребёнка от 0 до 17 лет')
         if payload.tour_id == 'rafting' and payload.children:
             raise HTTPException(400, 'Рафтинг доступен только с 18 лет')
         if not payload.resort.strip():
@@ -97,12 +107,15 @@ def register_inquiries(app, cfg, authenticate):
                 payload.resort.strip(), payload.contact.strip(), user['id'],
                 user.get('username',''), payload.source, datetime.now(ZoneInfo('UTC')).isoformat()))
             inquiry_id = cur.lastrowid
+            conn.execute('UPDATE inquiries SET children_ages=?, price_option=? WHERE id=?', (json.dumps(payload.children_ages), payload.price_option, inquiry_id))
         text = (
             f'Новый запрос №{inquiry_id} — не подтверждённая бронь\n'
             f'Тур: {TOURS[payload.tour_id]}\n'
             f'Дата: {payload.tour_date or "Пока не определился"}\n'
             f'Статус даты: {"по расписанию" if payload.tour_date and (payload.tour_id in SCHEDULE["weekly"] or (payload.tour_id in SCHEDULE["dates"] and payload.tour_date[:7] in SCHEDULE["published_months"])) else "по согласованию"}\n'
             f'Взрослые: {payload.adults}; дети: {payload.children}\n'
+            f'Возраст детей: {payload.children_ages}\n'
+            f'Вариант тарифа: {payload.price_option + 1}\n'
             f'Курорт: {payload.resort.strip()}\n'
             f'Контакт: {payload.contact.strip() or "@" + user.get("username", "")}\n'
             f'Telegram ID: {user["id"]}\nИсточник: {payload.source}'

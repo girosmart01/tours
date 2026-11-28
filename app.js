@@ -657,6 +657,33 @@ function schedulePublished(tourId, month) {
   return Object.hasOwn(TOUR_SCHEDULE.weekly,tourId) || (!!TOUR_SCHEDULE.dates[tourId] && TOUR_SCHEDULE.published_months.includes(month));
 }
 let calendarMonth = "";
+const CHILD_DISCOUNT_TOURS = new Set(['kandy','golden_ring']);
+function childRate(age, eligible) {
+  if (!eligible || age === 5) return null;
+  return age < 5 ? 0 : age <= 11 ? .5 : 1;
+}
+function renderFamilyPricing(rebuild = false) {
+  const tour = findTour(document.getElementById('f-tour').value);
+  const count = Math.max(0,Math.min(50,Number(document.getElementById('f-children').value)||0));
+  const holder = document.getElementById('children-ages');
+  const previous = Array.from(holder.querySelectorAll('select')).map(x=>x.value);
+  if (rebuild) holder.innerHTML = Array.from({length:count},(_,i)=>`<div class="child-age-row"><label for="child-age-${i}">Ребёнок ${i+1}</label><select id="child-age-${i}" class="form-select child-age" required><option value="">Возраст на дату поездки</option>${Array.from({length:18},(_,age)=>`<option value="${age}" ${previous[i]===String(age)?'selected':''}>${age===0?'До 1 года':age+' лет'}</option>`).join('')}</select></div>`).join('');
+  holder.querySelectorAll('select').forEach(x=>x.onchange=()=>renderFamilyPricing());
+  const prices = document.getElementById('family-price-option');
+  const index = Number(prices?.value || 0);
+  const base = Number(tour.prices[index]?.value.replace(/[^0-9.]/g,''));
+  const eligible = CHILD_DISCOUNT_TOURS.has(tour.id);
+  const ages = Array.from(holder.querySelectorAll('select')).map(x=>x.value===''?null:Number(x.value));
+  let childTotal=0, savings=0, pending=false;
+  const rows=ages.map((age,i)=>{
+    const rate=age===null?null:childRate(age,eligible);
+    if(rate===null || !base) {pending=true;return `<div class="family-line"><span>Ребёнок ${i+1}${age===null?'':', '+age+' лет'}</span><strong>${age===null?'Выберите возраст':'Тариф уточняется'}</strong></div>`;}
+    childTotal+=base*rate;savings+=base*(1-rate);
+    return `<div class="family-line"><span>Ребёнок ${i+1}, ${age} лет</span><span>${rate<1?`<del>${base} $</del> <b class="discount-tag">${rate===0?'−100%':'−50%'}</b>`:''} <strong>${rate===0?'Бесплатно':base*rate+' $'}</strong></span></div>`;
+  }).join('');
+  const adults=Number(document.getElementById('f-adults').value)||0;
+  document.getElementById('family-summary').innerHTML=count?`<section class="family-savings"><span class="bonus-eyebrow">СЕМЕЙНОЕ ПУТЕШЕСТВИЕ</span><h3>${eligible?'Маленьким путешественникам — большой бонус':'Путешествие всей семьёй'}</h3>${rows}${savings?`<div class="family-saving">Ваша экономия <strong>${savings} $</strong></div>`:''}<div class="family-total"><span>${pending?'Известная часть стоимости':'Итого за семью'}</span><strong>${adults*base+childTotal} $</strong></div><p class="booking-caption">${pending?'Детские тарифы, отмеченные «уточняется», в сумму не включены. ':''}Предварительный расчёт за основной маршрут. Доплаты и наличие мест подтвердим при согласовании.${eligible?' Младше 5 лет — бесплатно; 6–11 лет включительно — скидка 50%. В 5 лет тариф уточняется.':' Детский тариф для этого тура уточняется.'}</p></section>`:'';
+}
 function renderBooking() {
   const initialTourId = selectedTourId || TOURS[0].id;
   content.innerHTML = `
@@ -676,6 +703,9 @@ function renderBooking() {
         <div class="form-group"><label class="form-label" for="f-adults">Взрослые</label><input class="form-input" type="number" id="f-adults" min="1" max="50" value="1" required /></div>
         <div class="form-group"><label class="form-label" for="f-children">Дети</label><input class="form-input" type="number" id="f-children" min="0" max="50" value="0" required /></div>
       </div>
+      <div id="children-ages"></div>
+      <div id="family-tariff"></div>
+      <div id="family-summary" aria-live="polite"></div>
       <div class="form-group"><label class="form-label" for="f-resort">Откуда вас забрать?</label><input class="form-input" id="f-resort" maxlength="200" placeholder="Курорт или «Пока не знаю»" required /></div>
       <div class="form-group"><label class="form-label" for="f-phone">Контакт для ответа</label><input class="form-input" id="f-phone" maxlength="100" placeholder="@telegram или телефон / WhatsApp" /><p id="contact-note" class="booking-caption"></p></div>
       <div id="booking-status" role="status" aria-live="polite"></div>
@@ -686,6 +716,8 @@ function renderBooking() {
   document.getElementById('f-phone').required = !username;
   document.getElementById('contact-note').textContent = username ? `Ответим в Telegram @${username}. Другой контакт можно оставить по желанию.` : 'Укажите контакт, по которому менеджер сможет вам ответить.';
   populateDateOptions(initialTourId);
+  document.getElementById('f-children').addEventListener('input',()=>renderFamilyPricing(true));
+  document.getElementById('f-adults').addEventListener('input',()=>renderFamilyPricing());
   document.getElementById('f-flexible').addEventListener('change', e=>{
     const date = document.getElementById('f-date');date.disabled=e.target.checked;renderTourCalendar();
   });
@@ -711,6 +743,10 @@ function populateDateOptions(tourId) {
   const children = document.getElementById('f-children');
   children.disabled = tourId === 'rafting';
   if (children.disabled) children.value = '0';
+  const tour = findTour(tourId);
+  document.getElementById('family-tariff').innerHTML = tour.prices.length>1 && tourId!=='rafting' ? `<label class="form-label" for="family-price-option">Вариант маршрута</label><select id="family-price-option" class="form-select">${tour.prices.map((p,i)=>`<option value="${i}">${p.label} · ${p.value}</option>`).join('')}</select>` : '';
+  document.getElementById('family-price-option')?.addEventListener('change',()=>renderFamilyPricing());
+  renderFamilyPricing(true);
   renderTourCalendar();
 }
 
@@ -779,6 +815,8 @@ async function handleBookingSubmit(e) {
     tour_date: document.getElementById('f-flexible').checked ? '' : document.getElementById('f-date').value,
     adults: Number(document.getElementById('f-adults').value),
     children: Number(document.getElementById('f-children').value),
+    children_ages: Array.from(document.querySelectorAll('.child-age')).map(x=>Number(x.value)),
+    price_option: Number(document.getElementById('family-price-option')?.value || 0),
     resort: document.getElementById('f-resort').value.trim(),
     contact: document.getElementById('f-phone').value.trim(),
     source: tg?.initDataUnsafe?.start_param || (tg?.initData ? 'direct' : 'website'),
