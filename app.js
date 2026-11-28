@@ -453,17 +453,17 @@ function renderTours() {
           </div>
           <div class="tour-card-actions">
             <button class="btn btn-secondary" data-detail="${tour.id}">Подробнее</button>
-            <button class="btn btn-primary" data-book="${tour.id}">Уточнить места</button>
+            <button class="btn btn-primary" data-book="${tour.id}">Записаться</button>
           </div>
         </div>
-        <a class="detail-contact" href="${managerLink(tour)}" target="_blank" rel="noopener noreferrer">Помогите выбрать →</a>
+
       </div>
     </div>
   `).join('');
 
   content.innerHTML = `
-    <div class="hero">
-      <h2>Экскурсии по Шри-Ланке</h2>
+    <div class="hero"><span class="eyebrow">SRI LANKA · LOCAL GUIDES</span>
+      <h2>Ваше маленькое<br>большое путешествие</h2>
       <p>Авторские маршруты с русскоговорящим сопровождением — горы, поезда, сафари, океан и древние крепости. Трансфер и входные билеты уже включены в цену.</p>
       <div class="hero-bullets">
         <div class="hero-bullet">
@@ -485,6 +485,8 @@ function renderTours() {
       <p>Расскажите, где отдыхаете и что любите. Поможем сравнить маршруты.</p>
       <button class="btn btn-secondary" type="button" data-book="ella">Помогите подобрать экскурсию</button>
     </div>
+    <aside class="reels-bonus"><div class="bonus-art" aria-hidden="true"><span class="camera-lens"></span><span class="camera-spark">✦</span></div><div><span class="bonus-eyebrow">БОНУС ПРИ ЗАПИСИ</span><h3>Впечатления — с вами</h3><p>Фото и видео для Reels в подарок от гида</p></div></aside>
+    <div class="catalog-heading"><h2>Выберите своё приключение</h2><span>01 — 03 дня</span></div>
     ${cards}
 
   `;
@@ -515,6 +517,7 @@ function renderTourDetail(id) {
   const prices = tour.prices.length ? tour.prices.map(p => `
     <div class="detail-price"><strong>${p.value}</strong><span>${p.label || 'за человека'}</span></div>
   `).join('') : '<div class="detail-price"><strong>По запросу</strong><span>Стоимость уточнит менеджер</span></div>';
+  content.dataset.view = "detail";
   content.innerHTML = `
     <button class="back-link" id="back-to-tours">← Все туры</button>
     <article class="tour-infographic" aria-label="Программа: ${tour.title}">
@@ -541,7 +544,8 @@ function renderTourDetail(id) {
       <section class="included-panel"><h2>Включено в стоимость</h2><ul>${tour.includes.map(x=>`<li>${x}</li>`).join('')}</ul></section>
       ${tour.extra ? `<section class="extras-panel"><h2>Оплачивается отдельно</h2><p>${tour.extra}</p></section>` : ''}
       ${tour.note ? `<div class="notice">${tour.note}</div>` : ''}
-      <button class="btn btn-primary btn-block detail-book" id="detail-book-btn">Уточнить места</button>
+      <aside class="reels-bonus"><div class="bonus-art" aria-hidden="true"><span class="camera-lens"></span><span class="camera-spark">✦</span></div><div><span class="bonus-eyebrow">БОНУС ПРИ ЗАПИСИ</span><h3>Впечатления — с вами</h3><p>Фото и видео для Reels в подарок от гида</p></div></aside>
+      <button class="btn btn-primary btn-block detail-book" id="detail-book-btn">Записаться</button>
       <p class="booking-caption">Это запрос менеджеру, не оплата и не подтверждённая бронь.</p>
       <a href="${managerLink(tour)}" target="_blank" rel="noopener noreferrer" class="detail-contact">Помогите выбрать · @${MANAGER_USERNAME}</a>
     </article>`;
@@ -656,8 +660,9 @@ let calendarMonth = "";
 function renderBooking() {
   const initialTourId = selectedTourId || TOURS[0].id;
   content.innerHTML = `
-    <h1 class="section-title">Уточнить места и стоимость</h1>
+    <h1 class="section-title">Записаться и стоимость</h1>
     <p class="lede">Сначала согласуем маршрут, дату и итоговую стоимость. Отправка запроса не подтверждает бронь и не требует оплаты.</p>
+    <aside class="reels-bonus"><div class="bonus-art" aria-hidden="true"><span class="camera-lens"></span><span class="camera-spark">✦</span></div><div><span class="bonus-eyebrow">БОНУС ПРИ ЗАПИСИ</span><h3>Впечатления — с вами</h3><p>Фото и видео для Reels в подарок от гида</p></div></aside>
     <form id="booking-form">
       <div class="form-group"><label class="form-label" for="f-tour">Экскурсия</label>
         <select class="form-select" id="f-tour">${TOURS.map(t=>`<option value="${t.id}" ${t.id===initialTourId?'selected':''}>${t.title}</option>`).join('')}</select></div>
@@ -674,7 +679,7 @@ function renderBooking() {
       <div class="form-group"><label class="form-label" for="f-resort">Откуда вас забрать?</label><input class="form-input" id="f-resort" maxlength="200" placeholder="Курорт или «Пока не знаю»" required /></div>
       <div class="form-group"><label class="form-label" for="f-phone">Контакт для ответа</label><input class="form-input" id="f-phone" maxlength="100" placeholder="@telegram или телефон / WhatsApp" /><p id="contact-note" class="booking-caption"></p></div>
       <div id="booking-status" role="status" aria-live="polite"></div>
-      <button type="submit" class="btn btn-primary btn-block" id="booking-submit-btn">Отправить запрос</button>
+      <button type="submit" class="btn btn-primary btn-block" id="booking-submit-btn">Оставить заявку</button>
     </form>
     <div class="upsell-note"><p>Удобнее обсудить лично?</p><a class="upsell-link" href="${managerLink()}" target="_blank" rel="noopener noreferrer">Помогите выбрать → @${MANAGER_USERNAME}</a></div>`;
   const username = tg?.initDataUnsafe?.user?.username;
@@ -829,6 +834,7 @@ function switchTab(tabId) {
   tabButtons.forEach(btn => {
     btn.setAttribute('aria-selected', String(btn.dataset.tab === tabId));
   });
+  content.dataset.view = tabId;
   TABS[tabId]();
   window.scrollTo(0,0);
 }
